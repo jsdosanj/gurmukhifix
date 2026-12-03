@@ -243,19 +243,18 @@ class DiacriticRecovery:
                     # Don't advance i since we merged two chars into one
                     continue
                 # If hamza at word start followed by a vowel, use أ
-                elif i == 0 or result[i - 1] == " ":
-                    if i + 1 < len(result) and result[i + 1] in "\u0627\u0648\u06CC":
-                        original = result[i] + result[i + 1]
-                        corrected = "\u0623" + result[i + 1]  # أ
-                        corrections.append(
-                            {
-                                "original": original,
-                                "corrected": corrected,
-                                "rule": "hamza_carrier_fix",
-                                "position": i,
-                            }
-                        )
-                        result[i : i + 2] = list(corrected)
+                elif (i == 0 or result[i - 1] == " ") and i + 1 < len(result) and result[i + 1] in "\u0627\u0648\u06CC":
+                    original = result[i] + result[i + 1]
+                    corrected = "\u0623" + result[i + 1]  # أ
+                    corrections.append(
+                        {
+                            "original": original,
+                            "corrected": corrected,
+                            "rule": "hamza_carrier_fix",
+                            "position": i,
+                        }
+                    )
+                    result[i : i + 2] = list(corrected)
             i += 1
 
         return "".join(result), corrections
